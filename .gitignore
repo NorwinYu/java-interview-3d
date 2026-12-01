@@ -2,7 +2,7 @@
 node_modules/
 dist/
 
-# 内部审计、第三方题库/面经存档、截图与抓取脚本：不进入公开仓库
+# 内部审计、开发产物与本地截图：不进入公开仓库
 docs/
 screenshots/
 scripts/

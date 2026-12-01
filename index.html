@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>八股图谱 · Java 后端 3D 复习站</title>
+    <meta name="description" content="Java 后端面试知识点的可交互三维复习站：线程池、MVCC、HashMap、JVM、Spring、MySQL、Redis、MQ，附 66 章问答卡与专项路线。" />
+    <meta name="theme-color" content="#f4eddd" />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="八股图谱 · Java 后端 3D 复习站" />
+    <meta property="og:description" content="把 Java 后端面试知识点画成可交互 3D 场景，配 30 秒问答卡、三层追问与专项路线。" />
+    <meta property="og:image" content="./preview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4eddd'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%232b2723' font-family='serif'%3EJ%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <a class="skip-link" href="#panel">跳到讲解内容</a>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">八</div>
+        <div class="brand-text">
+          <h1>八股图谱</h1>
+          <p>Java 后端 · 三维复习站 · <a href="./notice.html" target="_blank" rel="license">来源</a></p>
+        </div>
+      </div>
+      <div class="crumb">
+        <span class="crumb-track" id="crumb-track">轨道 B · 并发</span>
+        <h2 id="crumb-title">AQS 与线程池</h2>
+      </div>
+      <nav class="pager">
+        <button class="btn ghost" id="guide-btn" title="专项引导">专项</button>
+        <button class="btn ghost" id="search-btn" title="搜索知识点（⌘K）">搜索 ⌘K</button>
+        <button class="btn ghost" id="prev" title="上一章">← 上一章</button>
+        <span class="pager-count" id="progress">01 / 15</span>
+        <button class="btn ghost" id="next" title="下一章">下一章 →</button>
+      </nav>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar" aria-label="章节导航">
+        <div class="sidebar-head">
+          <span>章节地图</span>
+          <span class="sidebar-meta" id="visited">0 / 15 已看</span>
+        </div>
+        <div id="chapter-tree" class="chapter-tree"></div>
+        <div class="sidebar-foot">
+          <span>拖拽旋转 · 滚轮缩放 · 点节点跳步骤</span>
+          <button class="btn tiny" id="reset-view">重置视角</button>
+        </div>
+      </aside>
+
+      <section class="stage-wrap">
+        <div class="stage-head">
+          <span class="kicker" id="scene-kicker">B3 · 并发</span>
+          <h3 id="scene-title"></h3>
+          <p id="scene-sub"></p>
+        </div>
+        <div class="stage" id="stage" role="group" aria-label="三维图解，可用鼠标拖拽旋转、滚轮缩放" tabindex="0">
+          <div class="stage-hover" id="stage-hover"></div>
+          <div class="wip-badge" id="wip-badge" hidden>图纸施工中 · 右侧文字与问答卡已就绪</div>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div class="controls" id="controls"></div>
+      </section>
+
+      <aside class="panel" id="panel" tabindex="-1" aria-label="讲解栏"></aside>
+      <div id="scene-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

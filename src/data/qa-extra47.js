@@ -1,0 +1,15 @@
+export const QA_EXTRA47 = {
+  'mysql-index': [
+    { q: '函数索引怎么建、什么时候用？', tag: '高频', a: '8.0.13+ 支持：CREATE INDEX idx ON t ((UPPER(name))) 或 ((price * qty))，表达式必须加括号；优化器按相同表达式匹配，适合「列上做函数导致索引失效」的场景。', follow: [{ q: '和生成列 + 普通索引区别？', a: '效果类似；生成列可读性更好、能被多索引复用，函数索引更省事。' }, { q: '什么函数不能用？', a: '非确定性函数（NOW/RAND）、全文/空间索引用法受限；函数需 deterministic。' }, { q: '能覆盖查询吗？', a: '可以，索引里存的是表达式结果，查询列匹配时能避免回表。' }] },
+    { q: '原子 DDL 解决什么，和 online DDL 什么关系？', tag: '进阶', a: '8.0 起 DDL 的元数据变更与 binlog 原子提交：要么全部成功，要么全部回滚，崩溃后不会留下「表结构改了但字典没改」的中间态。', follow: [{ q: '和 online DDL 是一回事吗？', a: '不是。原子 DDL 管一致性；online DDL 管锁与拷贝（ALGORITHM=INPLACE/INSTANT），两者独立。' }, { q: '哪些还不是原子的？', a: '跨表 DDL、部分 ALTER 组合仍非单事务；大表 DDL 依旧要考虑锁与复制延迟。' }, { q: '对主从复制的影响？', a: 'DDL 在 binlog 里原子记录，从库不会执行到一半；但仍需关注从库回放耗时。' }] },
+    { q: '直方图统计什么时候有用？', tag: '进阶', a: '非索引列的选择性估算：ANALYZE TABLE t UPDATE HISTOGRAM ON col WITH 64 BUCKETS，结果存数据字典，可查 information_schema.COLUMN_STATISTICS；对倾斜列、join 基数估算帮助大。', follow: [{ q: '和索引统计区别？', a: '索引统计只有 NDVI 与基数；直方图能刻画分布（等频/等高），列没索引也能用。' }, { q: '会过期吗？', a: '数据变化后需重新 ANALYZE；不会自动随 DML 更新。' }, { q: '什么时候别用？', a: '列几乎均匀分布、或已有合适索引时收益有限，还增加统计维护成本。' }] },
+  ],
+  'kafka': [
+    { q: '副本重分配怎么做、怎么限速？', tag: '进阶', a: 'kafka-reassign-partitions --generate 生成计划 → --execute 执行 → --verify 校验；迁移用 --throttle 或 leader/follower.replication.throttled.rate 限制带宽，避免打满网络影响业务。', follow: [{ q: '迁移期间对业务有什么影响？', a: '会占用磁盘与网络带宽；副本同步慢会拉高 ISR 抖动，建议低峰执行并限速。' }, { q: '怎么确认完成？', a: '--verify 看分区副本是否都在目标 broker，且 ISR 满；再清掉 throttle 配置。' }, { q: '优先副本是什么？', a: 'auto.leader.rebalance 让首选副本当 leader，重分配后可用它均衡 leadership。' }] },
+    { q: '客户端配额怎么配？', tag: '进阶', a: 'broker 侧按 client-id 或 user 限速：--alter --add-config "producer_byte_rate=1048576,consumer_byte_rate=2097152" --entity-type clients --entity-name app；超限是降速（背压）而非直接报错。', follow: [{ q: '生产/消费都能限吗？', a: '可以，分别配 producer_byte_rate 与 consumer_byte_rate；还有 request_percentage 限 CPU。' }, { q: '和 topic 配额区别？', a: 'entity-type topics 限单主题；clients/users 限客户端，粒度与目的不同。' }, { q: '限流会报错吗？', a: '通常表现为吞吐下降、延迟上升；客户端可能超时，需要配合重试与容量评估。' }] },
+  ],
+  'jvm-adv': [
+    { q: 'jhsdb 能做什么？', tag: '进阶', a: 'JDK9+ 的 Serviceability Agent 命令行：jhsdb jmap --heap/--histo、jhsdb jstack --pid、jhsdb clhsdb 交互；既能 attach 活进程，也能分析 core dump。', follow: [{ q: '和 jmap/jstack 区别？', a: 'jhsdb 基于 SA，能读 core 文件、绕过部分 JVM 接口；attach 活进程同样会挂起。' }, { q: 'core dump 怎么产生？', a: 'gcore 或 -XX:+HeapDumpOnOutOfMemoryError 之外的系统 core；再用 jhsdb 加载。' }, { q: '生产建议？', a: '优先 jcmd/JFR，jhsdb 作为 JVM 无响应时的兜底，注意 STW 与权限。' }] },
+    { q: 'JFR 自定义事件怎么写？', tag: '进阶', a: '定义事件类：@Name("app.order") @Label @Category("App") @StackTrace(false)，事件类要继承 <code>jdk.jfr.Event</code>，字段用 @Label；使用时 new 出事件对象，begin() 开始计时、commit() 写入；类首次使用时自动注册，只有标了 @Registered(false) 才需要 FlightRecorder.register；EventFactory 是给运行期才确定字段的动态事件用的。', follow: [{ q: '开销怎么控制？', a: '自定义事件默认启用（没有录制在跑时 commit 几乎零成本），想默认关闭要标 @Enabled(false) 再在 .jfc 配置里打开；高频事件加 @Threshold 与采样，避免每请求都写。' }, { q: '怎么查看？', a: 'JMC 里按事件类型过滤，或 jfr print --events app.order。' }, { q: '适合什么场景？', a: '记录关键路径耗时、下游调用、业务状态，和 JVM 事件同一条时间线对齐分析。' }] },
+  ],
+};

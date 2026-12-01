@@ -1,0 +1,17 @@
+# 构建产物与依赖
+node_modules/
+dist/
+
+# 内部审计、第三方题库/面经存档、截图与抓取脚本：不进入公开仓库
+docs/
+screenshots/
+scripts/
+skills/
+SCOPE.md
+shotpack.mjs
+shots.mjs
+xhs7.mjs
+
+# 系统与日志
+.DS_Store
+*.log

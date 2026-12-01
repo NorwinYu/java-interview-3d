@@ -15,7 +15,7 @@ export const mapView = {
     try { localStorage.setItem(KEY, v); } catch { /* 隐私模式下忽略 */ }
   },
   narrow() {
-    return window.matchMedia('(max-width: 760px)').matches;
+    return window.matchMedia('(max-width: 760px), (max-height: 520px)').matches;
   },
   /** 没手动选过时，窄屏默认清单 */
   initial() {

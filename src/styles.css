@@ -91,7 +91,7 @@ body {
   line-height: 1.1;
 }
 .brand-text p a {
-  color: inherit; text-decoration: underline; text-underline-offset: 2px;
+  color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px;
 }
 .brand-text p a:hover { color: var(--red); }
 .brand-text p { margin: 1px 0 0; font-size: 11.5px; color: var(--ink-faint); letter-spacing: 0.04em; }
